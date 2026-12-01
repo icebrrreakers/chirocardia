@@ -116,7 +116,11 @@ button:focus-visible {
   opacity:0;
   transform:rotate(-7deg);
 }
-.back .map,.back .backhand,.back .tattoo {
+.back .map {
+  opacity:0;
+}
+
+.back .backhand,.back .tattoo {
   opacity:1;
 }
 .back .palm {
