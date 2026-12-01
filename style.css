@@ -351,3 +351,10 @@ button:focus-visible {
 #stage.back .touch:hover {
   background:#fff3dc;
 }
+/* CHIROCARDÍA — disattivazione fondali fotografici */
+.ambient,
+.back .ambient,
+.map,
+.back .map {
+  display: none !important;
+}
