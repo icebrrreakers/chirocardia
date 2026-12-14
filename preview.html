@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#203535">
+<meta name="description" content="CHIROCARDÍA — a heritage-driven initiative to enable spontaneous real-life connections and shared agency in Flemingsberg.">
+<title>CHIROCARDÍA — Flemingsberg</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* Institutional preview: additive overrides; original atlas geometry is unchanged. */
+.identity {position:absolute;z-index:3;top:max(22px,env(safe-area-inset-top));left:24px;right:80px;pointer-events:none;color:#f6f4ec}
+.identity strong {display:block;font-size:clamp(17px,2.4vw,25px);letter-spacing:.13em;line-height:1.2}
+.identity small {display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;margin-top:8px;line-height:1.5}
+#stage.back .identity {color:#302922}
+.menu-button {width:auto;min-width:45px;padding:10px 15px;display:flex;align-items:center;gap:12px;border-radius:30px}
+.menu-button .menu-label {width:auto;height:auto;background:none;font-size:11px;letter-spacing:.04em;white-space:nowrap;transform:none!important;opacity:1!important}
+.menu-button .menu-bars {width:20px;height:auto;background:none;display:grid;gap:5px}
+.menu-button .menu-bars span {display:block;width:20px;height:1.5px;background:currentColor}
+.menu-button[aria-expanded=true] .menu-bars span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
+.menu-button[aria-expanded=true] .menu-bars span:nth-child(2){opacity:0}
+.menu-button[aria-expanded=true] .menu-bars span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
+.menu-button[aria-expanded=true] .menu-bars {transform:none!important}
+.bud {width:18px;height:18px;aspect-ratio:1;border:1.5px solid #161616;border-radius:50%;background:transparent;box-shadow:none;transform:translate(-50%,-50%)}
+.bud:hover,.bud:focus-visible,.bud.selected {background:#17171718;box-shadow:0 0 0 3px #17171755}
+.bud[data-status="confirmed"] {background:#171717}
+.atlas-legend {position:absolute;z-index:2;bottom:22px;left:24px;max-width:calc(100% - 48px);font-size:10px;color:#332b23;opacity:0;pointer-events:none;transition:opacity .4s;line-height:1.5}
+.back .atlas-legend {opacity:1}
+.legend-circle {display:inline-block;width:10px;height:10px;border:1px solid currentColor;border-radius:50%;vertical-align:-1px;margin-right:5px}
+.panel h1 {margin-bottom:20px}
+.panel .lead {font-size:17px;line-height:1.55}
+.panel a {color:inherit;text-underline-offset:3px}
+.panel .status-note {font-size:12px;color:#685647;line-height:1.6}
+.stakeholder-list {margin:14px 0;padding:0;list-style:none;font-size:14px;line-height:1.55}
+.stakeholder-list li {border-top:1px solid #4d3e2d30;padding:9px 0;display:flex;align-items:center;gap:9px}
+.stakeholder-list .legend-circle {flex-shrink:0;margin:0}
+@media(max-width:600px){.identity{left:16px;top:20px;right:130px}.identity small{font-size:9px;letter-spacing:.08em}.menu-button{right:12px;padding:10px 12px;gap:8px}.menu-button .menu-label{font-size:10px}.atlas-legend{left:16px;bottom:12px;font-size:9px}.bud{width:16px;height:16px}}
+</style>
+</head>
+<body>
+<main id="stage" aria-label="Interactive interpretation of the Flemingsberg campus">
+  <div class="identity"><strong>CHIROCARDÍA</strong><small>Flemingsberg · Making Of</small></div>
+  <div class="ambient"></div>
+  <div id="camera">
+    <div class="atlas">
+      <img class="map" src="assets/campus-map.jpg" alt="Aerial photograph of the Flemingsberg campus">
+      <img class="backhand" src="assets/campus-back.png" alt="">
+      <img class="palm" src="assets/campus-palm.png" alt="Campus architecture interpreted as a hand holding a heart">
+      <svg class="tattoo" viewBox="0 0 120 100" aria-hidden="true"><path d="M60 91C51 84 8 54 8 28C8 0 42 0 59 22C77 0 112 0 112 28C112 53 70 84 60 91Z" fill="none" stroke="#d58a88" stroke-width="2.6"/></svg>
+      <div class="nodes" id="nodes" aria-hidden="true">
+        <button class="bud" style="--x:35.5%;--y:24.5%" data-status="identified" data-title="Huddinge kommun" data-note="Identified stakeholder · formal participation not confirmed" aria-label="Huddinge kommun: identified stakeholder" tabindex="-1"></button>
+        <button class="bud" style="--x:61%;--y:13.2%" data-status="identified" data-title="Södertörn University" data-note="Identified stakeholder · formal participation not confirmed" aria-label="Södertörn University: identified stakeholder" tabindex="-1"></button>
+        <button class="bud" style="--x:65.7%;--y:26%" data-status="identified" data-title="Karolinska Institutet" data-note="Identified stakeholder · formal participation not confirmed" aria-label="Karolinska Institutet: identified stakeholder" tabindex="-1"></button>
+        <button class="bud" style="--x:76.8%;--y:34.3%" data-status="identified" data-title="Flemingsberg Science" data-note="Identified stakeholder · formal participation not confirmed" aria-label="Flemingsberg Science: identified stakeholder" tabindex="-1"></button>
+        <button class="bud" style="--x:77.8%;--y:48.6%" data-status="identified" data-title="Fabege" data-note="Identified stakeholder · formal participation not confirmed" aria-label="Fabege: identified stakeholder" tabindex="-1"></button>
+        <button class="bud" style="--x:55.0%;--y:63.6%" data-status="identified" data-title="Hemsö" data-note="Identified stakeholder · formal participation not confirmed" aria-label="Hemsö: identified stakeholder" tabindex="-1"></button>
+      </div>
+    </div>
+  </div>
+  <button class="touch" id="touch" aria-pressed="false">TOUCH</button>
+  <div class="atlas-legend"><span class="legend-circle"></span>Identified stakeholder · schematic positions</div>
+  <div class="tooltip" id="tip" role="status"><strong id="tipTitle"></strong><span id="tipNote"></span></div>
+  <span class="sr-only" id="announce" aria-live="polite"></span>
+</main>
+<button class="menu-button" id="menu" aria-label="About CHIROCARDÍA" aria-expanded="false" aria-controls="panel"><span class="menu-label">About the project</span><span class="menu-bars" aria-hidden="true"><span></span><span></span><span></span></span></button>
+<aside class="panel" id="panel" aria-hidden="true" inert>
+  <h1>CHIROCARDÍA</h1>
+  <div class="eyebrow">Flemingsberg · Work in progress</div>
+  <h2>From a place of passage<br>to a destination — to an origin.</h2>
+  <p class="lead">CHIROCARDÍA is a heritage-driven initiative to enable spontaneous real-life connections and shared agency across Flemingsberg.</p>
+  <p>The cultural and material heritage of the place is not simply a backdrop: it is an active resource from which new initiatives, relationships and shared experiences emerge.</p>
+  <section class="section" id="idea">
+    <div class="eyebrow">A hand that was already there</div>
+    <h2>The hand opens.<br>The place replies.</h2>
+    <p>An open hand, offering a heart, was already there — in the architecture of the Moa Martinson building at Flemingsberg. Its theatre reads as a ring on the little finger.</p>
+    <div class="steps">
+      <div><b>Hands in the earth.</b><p>Clay and shared material practices.</p></div>
+      <div><b>Feet in the water.</b><p>An encounter with the landscape through the body.</p></div>
+      <div><b>Understand where you are.</b><p>Explore the place and participate in shaping what it becomes.</p></div>
+    </div>
+  </section>
+  <section class="section">
+    <div class="eyebrow">Making Of CHIROCARDÍA · MOC</div>
+    <h2>What do we give back to the place?</h2>
+    <p>Rather than simply attending a finished event, participants are invited to contribute to its making. Open questions, unrealised ideas and unused resources become opportunities for spontaneous initiatives.</p>
+    <p>The aim is to make the emerging relationships visible and to observe how they contribute to the cultural and social life of Flemingsberg.</p>
+  </section>
+  <section class="section">
+    <div class="eyebrow">SIENA · Programme in development</div>
+    <h2>Shared inheritance.<br>Emergent networks &amp; agency.</h2>
+    <p>The constellation will distinguish identified stakeholders from formal participants, and make actual encounters and contributions visible.</p>
+    <ul class="stakeholder-list">
+      <li><span class="legend-circle"></span>Huddinge kommun</li>
+      <li><span class="legend-circle"></span>Södertörn University</li>
+      <li><span class="legend-circle"></span>Karolinska Institutet</li>
+      <li><span class="legend-circle"></span>Flemingsberg Science</li>
+      <li><span class="legend-circle"></span>Fabege</li>
+      <li><span class="legend-circle"></span>Hemsö</li>
+    </ul>
+    <p class="status-note">Initial selection of identified organisations, not an endorsement or a list of confirmed partners. Map positions are schematic. Live participation and encounter registration are not yet enabled.</p>
+  </section>
+  <section class="section">
+    <div class="eyebrow">Experience &amp; development</div>
+    <h2>From REITIA to Flemingsberg.</h2>
+    <p>The initiative builds on previous work with cultural heritage, temporary architecture, artistic practices and public participation in Italy and Sweden.</p>
+    <p><a href="https://reitia.org/index-en.html">Explore REITIA</a></p>
+    <p>Developed by Claudio Calderoni / Sourcekid AB within the KreativEU H&amp;ART incubator at Södertörn University. A first full edition in Flemingsberg is envisaged for spring 2027.</p>
+    <p><a href="https://sourcekid.com/">Sourcekid</a></p>
+  </section>
+  <section class="section">
+    <div class="eyebrow">Explore the atlas</div>
+    <p>Touch the map to switch between palm and back. Pinch or scroll to zoom; drag to explore. Select a circle to identify an organisation.</p>
+    <button class="zoom-reset" id="reset">Reset view</button>
+  </section>
+  <footer>CHIROCARDÍA / FLEMINGSBERG · SOURCEKID AB · WORK IN PROGRESS</footer>
+</aside>
+<script src="script.js" defer></script>
+</body>
+</html>
