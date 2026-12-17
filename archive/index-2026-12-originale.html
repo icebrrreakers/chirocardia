@@ -1,0 +1,97 @@
+<!doctype html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#203535">
+<title>CHIROCARDÍA — Flemingsberg</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="stage" aria-label="Interactive aerial view of the Flemingsberg campus">
+<div class="ambient">
+</div>
+<div id="camera">
+<div class="atlas">
+<img class="map" src="assets/campus-map.jpg" alt="Aerial photograph of the Flemingsberg campus">
+<img class="backhand" src="assets/campus-back.png" alt="">
+<img class="palm" src="assets/campus-palm.png" alt="Campus architecture interpreted as a hand holding a heart">
+<svg class="tattoo" viewBox="0 0 120 100" aria-hidden="true">
+<path d="M60 91C51 84 8 54 8 28C8 0 42 0 59 22C77 0 112 0 112 28C112 53 70 84 60 91Z" fill="none" stroke="#d58a88" stroke-width="2.6"/>
+</svg>
+<div class="nodes" id="nodes" aria-hidden="true">
+<button class="bud" style="--x:35.5%;--y:24.5%" data-title="Cultural community" data-note="Artists and creative practices" aria-label="Cultural community" tabindex="-1">
+</button>
+<button class="bud" style="--x:61%;--y:13.2%" data-title="The campus" data-note="Students, educators and researchers" aria-label="The campus" tabindex="-1">
+</button>
+<button class="bud" style="--x:65.7%;--y:26%" data-title="Local institutions" data-note="Partners in the making" aria-label="Local institutions" tabindex="-1">
+</button>
+<button class="bud" style="--x:76.8%;--y:34.3%" data-title="Visitors" data-note="New relationships with the place" aria-label="Visitors" tabindex="-1">
+</button>
+<button class="bud" style="--x:77.8%;--y:48.6%" data-title="Wider landscape" data-note="Routes, water and shared heritage" aria-label="Wider landscape" tabindex="-1">
+</button>
+<button class="bud" style="--x:55.0%;--y:63.6%" data-title="Local communities" data-note="Knowledge, stories and commitments" aria-label="Local communities" tabindex="-1">
+</button>
+</div>
+</div>
+</div>
+<button class="touch" id="touch" aria-pressed="false">TOUCH</button>
+<div class="tooltip" id="tip" role="status">
+<strong id="tipTitle">
+</strong>
+<span id="tipNote">
+</span>
+</div>
+<span class="sr-only" id="announce" aria-live="polite">
+</span>
+</main>
+<button class="menu-button" id="menu" aria-label="About CHIROCARDÍA" aria-expanded="false" aria-controls="panel">
+<span>
+</span>
+<span>
+</span>
+<span>
+</span>
+</button>
+<aside class="panel" id="panel" aria-hidden="true" inert>
+<h1>CHIROCARDÍA</h1>
+<div class="eyebrow">Flemingsberg · Work in progress</div>
+<h2>The hand opens.<br>The place replies.</h2>
+<p>An open hand, offering a heart, was already there — in the architecture of the Moa Martinson building at Flemingsberg. Its theatre reads as a ring on the little finger.</p>
+<section class="section" id="idea">
+<div class="eyebrow">The challenge</div>
+<h2>From a place of passage<br>to a destination — to an origin.</h2>
+<p>CHIROCARDÍA is a site-born participatory public artwork in the making. It invites students, local communities and visitors to read Flemingsberg together, create something tangible and ask what they can give back to the place that hosts them.</p>
+<div class="steps">
+<div>
+<b>Hands in the earth.</b>
+<p>Clay and food become shared material practices.</p>
+</div>
+<div>
+<b>Feet in the water.</b>
+<p>An encounter with the landscape through the body.</p>
+</div>
+<div>
+<b>Understand where you are.</b>
+<p>Discover the place and participate in shaping what it becomes.</p>
+</div>
+</div>
+</section>
+<section class="section">
+<div class="eyebrow">A public process</div>
+<h2>What can we give back?</h2>
+<p>The network grows through actual relationships and commitments. Each emerging bud will represent an actor in the process. The positions in this demonstration are illustrative.</p>
+<p style="margin-top:18px">Flemingsberg · Spring 2027 first full edition envisaged.</p>
+</section>
+<section class="section">
+<div class="eyebrow">Explore the atlas</div>
+<p>Touch anywhere on the map to switch between palm and back. Pinch or scroll to zoom; drag to explore. The buds are demonstrative, and their positions will evolve.</p>
+<button class="zoom-reset" id="reset">Reset view</button>
+</section>
+<footer>CHIROCARDÍA / FLEMINGSBERG · SOURCEKID AB · INTERACTIVE CONCEPT DEMONSTRATION</footer>
+</aside>
+<script src="script.js" defer>
+</script>
+</body>
+</html>
